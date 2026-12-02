@@ -3,7 +3,6 @@
 // ==============================================
 import { Matrix4, Vector3 } from 'three';
 import { ModelOptions } from './ModelOptions';
-import { SplatTiles } from './SplatTiles';
 import { MetaData } from './MetaData';
 
 /**

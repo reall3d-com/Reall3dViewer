@@ -65,7 +65,6 @@ let cameraPos: number[];
 
 let lastSortVersion: number = 0;
 let lastSortCameraPos: number[] = [];
-// let isBigSceneMode: boolean;
 let depthNearRate = 0.4; // 按比例计算分段(近端占比0.4是为了调试看到效果，实际应用应根据模型尺寸具体调整)
 let depthNearValue = 0; // 按设定值计算分段(设定时优先)
 

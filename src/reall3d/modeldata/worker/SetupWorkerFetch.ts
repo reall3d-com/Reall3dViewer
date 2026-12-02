@@ -3,14 +3,7 @@
 // ==============================================
 import { Events } from '../../events/Events';
 import { ModelStatus, SplatModel } from '../ModelData';
-import {
-    WorkerDispose,
-    SplatDataFetcher,
-    SplatUpdateShPalettesTexture,
-    SplatUpdateShDegree,
-    GetModelShDegree,
-    GetLodModelShDegree,
-} from '../../events/EventConstants';
+import { WorkerDispose, SplatDataFetcher, SplatUpdateShPalettesTexture, SplatUpdateShDegree, GetLodModelShDegree } from '../../events/EventConstants';
 import {
     WkFetcherDataShDegree,
     WkA90FetcherDone,

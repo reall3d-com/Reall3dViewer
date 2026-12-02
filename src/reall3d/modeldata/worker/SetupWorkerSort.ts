@@ -8,7 +8,6 @@ import {
     WorkerDispose,
     GetViewProjectionMatrixArray,
     GetMaxRenderCount,
-    IsBigSceneMode,
     GetRenderQualityLevel,
     WorkerUpdateParams,
     GetCameraPosition,

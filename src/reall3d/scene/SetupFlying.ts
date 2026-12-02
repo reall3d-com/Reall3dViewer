@@ -11,7 +11,6 @@ import {
     GetFlyPositionArray,
     GetFlyPositions,
     GetFlyTargetArray,
-    GetSplatMesh,
     HttpPostMetaData,
     OnSetFlyPositions,
     OnSetFlyTargets,

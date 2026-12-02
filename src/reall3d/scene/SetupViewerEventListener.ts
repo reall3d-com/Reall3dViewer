@@ -704,7 +704,6 @@ export function setupViewerEventListener(events: Events) {
         cSS2DRenderer.domElement.style.left = `${left}px`;
         cSS2DRenderer.domElement.style.top = `${top}px`;
         const renderer = fire(GetRenderer);
-        // renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
         renderer.setPixelRatio(Math.min(devicePixelRatio, fire(GetOptions).qualityLevel > QualityLevels.Default5 ? 2 : 1));
         renderer.setSize(width, height);
     }

@@ -90,7 +90,6 @@ import {
     GetSplatShaderDefines,
     SplatUpdateUseLod,
     GetMeta,
-    NotifyWkA09SortPart,
     GetDataArrayTexture,
     SplatUploadTextureGpuCache,
     GetLodDataInfo,
