@@ -21,12 +21,14 @@ import { setupWorkerFetch } from '../modeldata/worker/SetupWorkerFetch';
 import { setupCustomUtils } from '../utils/CustomUtils';
 import { setupDataManager } from '../modeldata/SetupDataManager';
 import { setupWorkerLod } from '../modeldata/worker/SetupWorkerLod';
+import { setupHttp } from './SetupHttp';
 
 export function setupAllEventsVerwer(events: Events) {
     setupCommonUtils(events);
     setupCustomUtils(events);
     setupViewerUtils(events);
     setupApi(events);
+    setupHttp(events);
     setupCameraControls(events);
     setupMark(events);
     setupViewerEventListener(events);

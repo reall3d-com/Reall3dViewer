@@ -6,22 +6,31 @@ import {
     Flying,
     GetControls,
     GetFlyingParameters,
+    GetMarkFromWeakRef,
     GetMeta,
     GetOptions,
     GetOrignMetaString,
     GetSceneCameraInfo,
     GetScreenshotBase64,
+    GetSplatMesh,
     MarkUpdateVisible,
+    MetaMarkSaveData,
+    MetaSaveWatermark,
+    OnSetWaterMark,
     PlaytBgAudio,
     SetViewerApi,
     SplatSetPointcloudMode,
     SplatSwitchDisplayMode,
+    SplatUpdateShowWaterMark,
     StartAutoRotate,
     StopAutoRotate,
     StopBgAudio,
+    UpdateAllMarkByMeterScale,
+    ViewerNeedUpdate,
 } from '../events/EventConstants';
 import { Events } from '../events/Events';
 import { globalEv } from '../events/GlobalEV';
+import { MarkData } from '../meshs/mark/data/MarkData';
 import { MetaData } from '../modeldata/MetaData';
 import { Reall3dViewerOptions } from '../viewer/Reall3dViewerOptions';
 import { CameraControls } from './SetupCameraControls';
@@ -74,6 +83,55 @@ export function setupApi(events: Events) {
 
         $api.startBgAudio = () => globalEv.fire(PlaytBgAudio, '', true); // 打开默认的背景音乐，循环播放
         $api.stopBgAudio = () => globalEv.fire(StopBgAudio);
+
+        $api.showMark = (visible: boolean = true) => {
+            setTimeout(() => window.focus());
+            fire(MarkUpdateVisible, !!visible);
+        };
+        $api.startMark = (markType: number): boolean => {
+            setTimeout(() => window.focus());
+            const opts: Reall3dViewerOptions = fire(GetOptions);
+            if (opts.markMode) return false;
+            if (markType === 1) {
+                opts.markType = 'point';
+            } else if (markType === 2) {
+                opts.markType = 'lines';
+            } else if (markType === 3) {
+                opts.markType = 'plans';
+            } else if (markType === 4) {
+                opts.markType = 'distance';
+            } else {
+                return false;
+            }
+            opts.markMode = true;
+            fire(StopAutoRotate);
+            return true;
+        };
+        $api.deleteMark = async (name: string): Promise<boolean> => {
+            setTimeout(() => window.focus());
+            if (!name) return false;
+            fire(GetMarkFromWeakRef, name)?.dispose();
+            fire(ViewerNeedUpdate);
+            return await fire(MetaMarkSaveData);
+        };
+        $api.updateMark = async (data: MarkData, saveData: boolean = true): Promise<boolean> => {
+            fire(UpdateAllMarkByMeterScale, data, saveData);
+            fire(GetMarkFromWeakRef, data?.name)?.drawUpdate?.(data, saveData);
+            fire(ViewerNeedUpdate);
+            if (saveData) {
+                setTimeout(() => window.focus());
+                return await fire(MetaMarkSaveData);
+            }
+            return true;
+        };
+        $api.showWaterMark = (visible: boolean = true) => {
+            setTimeout(() => window.focus());
+            fire(GetSplatMesh).fire(SplatUpdateShowWaterMark, !!visible);
+        };
+        $api.setWaterMark = (text: string, save: boolean = true) => {
+            fire(OnSetWaterMark, text);
+            save && fire(MetaSaveWatermark, text);
+        };
 
         window['$api'] = $api;
     });
