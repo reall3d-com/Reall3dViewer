@@ -116,7 +116,7 @@ void main() {
     vPosition = vec4(position.xy, -1.0, 1.0);
     vec2 eigenVector1 = normalize(vec2(cov2Dv.y, eigenValue1 - cov2Dv.x));
     if (markPoint.w > 0.0 && length(vec3(markPoint.xyz) - v3Cen) < 0.000001) {
-        vColor = vec4(1.0, 1.0, 0.0, 1.0);
+        vColor = vec4(1.0, 1.0, 0.0, 0.9);
         eigenValue1 = eigenValue2 = 11.0;
         eigenVector1 = normalize(vec2(11.0, 0.0));
         vPosition.z = 1.0; // 选点

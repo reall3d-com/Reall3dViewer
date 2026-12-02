@@ -10,9 +10,6 @@ varying vec4 vColor;
 varying vec4 vPosition;
 
 void main() {
-    if (vPosition.z > 1.0) {
-        discard;
-    }
 
     float alpha = vColor.a;
     if (alpha < minAlpha) {
@@ -22,6 +19,11 @@ void main() {
     float distSq = dot(vPosition.xy, vPosition.xy);
     if (distSq > maxDistSq) {
         discard;
+    }
+
+    if (vPosition.z >= 1.0) {
+        gl_FragColor = vec4(vColor.rgba);
+        return;
     }
 
     alpha *= fnExp(distSq);
