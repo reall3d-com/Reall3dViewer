@@ -55,7 +55,7 @@ import { initSplatMeshOptions } from '../../utils/ViewerUtils';
 import { isInFrustum } from '../../utils/CommonUtils';
 import { MetaData } from '../../modeldata/MetaData';
 import { BoundBox } from '../boundbox/BoundBox';
-import { QualityLevels, SortTypes } from '../../utils/GlobalConstants';
+import { isMobile, QualityLevels, SortTypes } from '../../utils/GlobalConstants';
 import { AudioText, AudioTextOptions } from '../media/AudioText';
 import { setupAllEventsSplatMesh } from '../../scene/SetupAllEvents';
 import { Reall3dViewerOptions } from '../../viewer/Reall3dViewerOptions';
@@ -178,8 +178,8 @@ export class SplatMesh extends Mesh {
                 frameCnt = 0;
             }
             const isMotion = frameCnt > 6;
-            fire(SplatUpdateMaxDistSq, isMotion ? 2 : 4);
-            fire(OnQualityLevelChanged, isMotion ? QualityLevels.L1 : defaultLevel);
+            fire(SplatUpdateMaxDistSq, isMotion ? 2.5 : 4);
+            !isMobile && fire(OnQualityLevelChanged, isMotion ? defaultLevel - 1 : defaultLevel);
         }
     }
 
