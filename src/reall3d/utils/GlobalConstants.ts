@@ -4,8 +4,7 @@
 export const ViewerVersion = 'v3.4-dev'; // Reall3dViewer 版本
 
 export const isCloudDevice = /CloudDevice/i.test(navigator.userAgent);
-export const isMobile =
-    /Mobi|Android|Phone|iPod|webOS|BlackBerry|Mini/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+export const isMobile = /Mobi|Android|Phone|iPod|webOS|BlackBerry|Mini/i.test(navigator.userAgent);
 export const HalfChars = 'QWERTYUIOPLKJHGFDSAZXCVBNM1234567890qwertyuioplkjhgfdsazxcvbnm`~!@#$%^&*()-_=+\\|]}[{\'";::,<.>//? \t';
 export const SplatDataSize20 = 20;
 export const SplatDataSize16 = 16;
