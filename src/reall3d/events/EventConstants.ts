@@ -150,6 +150,8 @@ export const GetFpsReal = i++;
 /** 取高斯文本 */
 export const GetGaussianText = i++;
 
+/** 取GPU信息 */
+export const GetGpuInfo = i++;
 /** 取大场景活动点 */
 export const GetLodActiveXyz = i++;
 /** 取LOD数据信息 */
@@ -168,9 +170,9 @@ export const GetMarkWarpElement = i++;
 export const GetMaxRenderCount = i++;
 /** 取内存中的元数据 */
 export const GetMeta = i++;
+
 /** 取元数据中配置的矩阵 */
 export const GetMetaMatrix = i++;
-
 /** 模型数据的球谐系数级别 */
 export const GetModelShDegree = i++;
 /** 取得渲染器选项 */
@@ -189,9 +191,9 @@ export const GetScene = i++;
 export const GetSceneCameraInfo = i++;
 /** 截屏图片 */
 export const GetScreenshotBase64 = i++;
+
 /** 取ShaderMaterial */
 export const GetShaderMaterial = i++;
-
 /** 球谐系数纹理高度 */
 export const GetShTexheight = i++;
 /** 取设定的排序类型 */
@@ -210,9 +212,9 @@ export const GetSplatMesh = i++;
 export const GetSplatShaderDefines = i++;
 /** 取SplatTiles */
 export const GetSplatTiles = i++;
+
 /** 取视图投影矩阵 */
 export const GetViewProjectionMatrix = i++;
-
 /** 取视图投影矩阵数组 */
 export const GetViewProjectionMatrixArray = i++;
 /** 提交元数据到服务器 */
@@ -231,9 +233,9 @@ export const IsBigSceneMode = i++;
 export const IsCameraChangedNeedLoadData = i++;
 /** 是否相机视角发生变化需要渲染 */
 export const IsCameraChangedNeedUpdate = i++;
+
 /** 是否看见 */
 export const IsCameraLookAtPoint = i++;
-
 /** 控制平面是否可见 */
 export const IsControlPlaneVisible = i++;
 /** 是否调试模式 */
@@ -252,9 +254,9 @@ export const IsMotionDegrade = i++;
 export const IsPlayerMode = i++;
 /** 是否第一人称玩家模式 */
 export const IsPlayerMode1 = i++;
+
 /** 是否第三人称玩家模式 */
 export const IsPlayerMode3 = i++;
-
 /** 是否点云模式 */
 export const IsPointcloudMode = i++;
 /** 是否在前方 */
@@ -273,9 +275,9 @@ export const KeyActionCheckAndExecute = i++;
 export const LoadCircularAudioMask = i++;
 /** 加载模型开始 */
 export const LoaderModelStart = i++;
+
 /** 加载小场景元数据(相机初始化，标注待激活显示) */
 export const LoadSmallSceneMetaData = i++;
-
 /** 大场景添加LOD元数据 */
 export const LodDownloadAddLodMeta = i++;
 /** 销毁 */
@@ -294,9 +296,9 @@ export const MapCreateScene = i++;
 export const MapFlyToTarget = i++;
 /** 取一个活动的splatMesh实例(仅用于地图单个高斯模型调整) */
 export const MapGetSplatMesh = i++;
+
 /** 遍历并清空销毁场景中的所有对象 */
 export const MapSceneTraverseDispose = i++;
-
 /** 对多个SplatMesh实例的渲染顺序进行排序 */
 export const MapSortSplatMeshRenderOrder = i++;
 /** 按X轴平移 */
@@ -315,9 +317,9 @@ export const MapSplatMeshRotateZ = i++;
 export const MapSplatMeshSaveModelMatrix = i++;
 /** 缩放 */
 export const MapSplatMeshScale = i++;
+
 /** 设定位置 */
 export const MapSplatMeshSetPosition = i++;
-
 /** 切换显示隐藏 */
 export const MapSplatMeshShowHide = i++;
 /** 标注面积 */
@@ -336,9 +338,9 @@ export const MarkPoint = i++;
 export const MarkUpdateVisible = i++;
 /** 标注数据删除 */
 export const MetaMarkRemoveData = i++;
+
 /** 标注数据保存 */
 export const MetaMarkSaveData = i++;
-
 /** 保存小场景相机信息 */
 export const MetaSaveSmallSceneCameraInfo = i++;
 /** 保存水印 */
@@ -357,9 +359,9 @@ export const NotifyWkA01BackSplatBuffer = i++;
 export const NotifyWkA01BackXyz = i++;
 /** 通知回传 */
 export const NotifyWkA01BackXyzIndex = i++;
+
 /** 请求层级 */
 export const NotifyWkA01CalcTargetLayer = i++;
-
 /** 通知销毁 */
 export const NotifyWkA01ReleaseSplatFile = i++;
 /** 通知设定 */
@@ -378,9 +380,9 @@ export const OnCanvasMouseMove = i++;
 export const OnFetching = i++;
 /** 模型文件下载开始 */
 export const OnFetchStart = i++;
+
 /** 模型文件下载结束 */
 export const OnFetchStop = i++;
-
 /** 按元数据初始化标记 */
 export const OnInitMarks = i++;
 /** 渲染obj模型 */
@@ -399,9 +401,9 @@ export const OnSetFlyPositions = i++;
 export const OnSetFlyTargets = i++;
 /** 设定水印文字 */
 export const OnSetWaterMark = i++;
+
 /** 小场景显示完成 */
 export const OnSmallSceneShowDone = i++;
-
 /** LOD全部上传完成 */
 export const OnSplatLodFullUploaded = i++;
 /** Lod场景首次加载显示 */
@@ -420,9 +422,9 @@ export const OnViewerDispose = i++;
 export const OnViewerUpdate = i++;
 /** 添加物理Mesh */
 export const PhysicsAddMesh = i++;
+
 /** 添加物理glb静态刚体 */
 export const PhysicsAddStaticCollisionGlb = i++;
-
 /** 添加动态物理Mesh */
 export const PhysicsAdDynamicMesh = i++;
 /** 物理扫球调整相机 */
@@ -441,9 +443,9 @@ export const PhysicsInitCharacterController = i++;
 export const PhysicsMovePlayer = i++;
 /** 删除物理Mesh */
 export const PhysicsRemoveMesh = i++;
+
 /** 播放背景音乐 */
 export const PlaytBgAudio = i++;
-
 /** 打印信息（开发调试用） */
 export const PrintInfo = i++;
 /** 回放缓存 */
@@ -462,9 +464,9 @@ export const RenderCSS2D3D = i++;
 export const RenderMinimap = i++;
 /** 视线轴旋转 */
 export const RotateAt = i++;
+
 /** 视线轴左旋 */
 export const RotateLeft = i++;
-
 /** 视线轴右旋 */
 export const RotateRight = i++;
 /** 帧率循环调用 */
@@ -483,9 +485,9 @@ export const SetBgAudioVolumeUp = i++;
 export const SetCursor = i++;
 /** 设定高斯文本 */
 export const SetGaussianText = i++;
+
 /** 纹理更新时间 */
 export const SetTexdataChangeLastTime = i++;
-
 /** 设定渲染器外部接口 */
 export const SetViewerApi = i++;
 /** 显示虚拟摇杆 */
@@ -504,9 +506,9 @@ export const SplatMaterialDispose = i++;
 export const SplatMeshCycleZoom = i++;
 /** 销毁 */
 export const SplatMeshDispose = i++;
+
 /** 切换显示模式（通常仅小场景使用） */
 export const SplatMeshSwitchDisplayMode = i++;
-
 /** 更新包围盒数据 */
 export const SplatSetBoundBoxVisible = i++;
 /** 渲染器设定Splat点云模式 */
@@ -525,9 +527,9 @@ export const SplatUpdateBigSceneMode = i++;
 export const SplatUpdateBoundBox = i++;
 /** Splat更新光圈半径 */
 export const SplatUpdateCurrentLightRadius = i++;
+
 /** Splat更新可见半径 */
 export const SplatUpdateCurrentVisibleRadius = i++;
-
 /** Splat更新双缓冲纹理 */
 export const SplatUpdateDblTexture = i++;
 /** Splat更新调试效果 */
@@ -546,9 +548,9 @@ export const SplatUpdateMaxDistSq = i++;
 export const SplatUpdateMaxRadius = i++;
 /** 更新最低可渲染透明度(0~255) */
 export const SplatUpdateMinAlpha = i++;
+
 /** 更新最小最大像素直径限制 */
 export const SplatUpdateMinMaxPixelDiameter = i++;
-
 /** 小场景粒子效果加载模式（0，1，2） */
 export const SplatUpdateParticleMode = i++;
 /** Splat更新动作时间 */
@@ -567,9 +569,9 @@ export const SplatUpdateSh3Texture = i++;
 export const SplatUpdateShDegree = i++;
 /** Splat更新水印显示与否 */
 export const SplatUpdateShowWaterMark = i++;
+
 /** Splat更新调色板纹理就绪状态 */
 export const SplatUpdateShPalettesReady = i++;
-
 /** Splat更新调色板纹理 */
 export const SplatUpdateShPalettesTexture = i++;
 /** Splat更新索引缓冲数据 */
@@ -588,9 +590,9 @@ export const SplatUpdateUsingIndex = i++;
 export const SplatUpdateViewport = i++;
 /** 更新大场景缓存纹理 */
 export const SplatUploadTextureGpuCache = i++;
+
 /** 开始自动旋转 */
 export const StartAutoRotate = i++;
-
 /** 停止自动旋转 */
 export const StopAutoRotate = i++;
 /** 停止背景音乐 */
@@ -609,9 +611,9 @@ export const TweenFly = i++;
 export const TweenFlyDisable = i++;
 /** 允许相机飞行控制 */
 export const TweenFlyEnable = i++;
+
 /** 相机飞行控制(仅一次) */
 export const TweenFlyOnce = i++;
-
 /** 按米比例尺更新全部标注 */
 export const UpdateAllMarkByMeterScale = i++;
 /** 更新加载状态（无进度条） */
@@ -628,11 +630,17 @@ export const UpdateSortType = i++;
 export const UpdateVirtualGroundPosition = i++;
 /** 上传纹理 */
 export const UploadSplatTexture = i++;
+/** 更新纹理 */
+export const UploadTextureFullGpuCache = i++;
+
+/** 更新纹理 */
+export const UploadTextureLayer0 = i++;
+/** 更新纹理 */
+export const UploadTextureLayer1 = i++;
 /** 转字符串 */
 export const Vector3ToString = i++;
 /** 渲染器检查是否需要刷新 */
 export const ViewerCheckNeedUpdate = i++;
-
 /** 渲染器销毁 */
 export const ViewerDispose = i++;
 /** 通知渲染器需要刷新 */
