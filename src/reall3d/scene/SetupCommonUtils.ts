@@ -38,6 +38,7 @@ import {
     ComputeTextureWidthHeightDepth,
     IsBigSceneMode,
     HttpQueryGaussianText,
+    GetGpuInfo,
 } from '../events/EventConstants';
 import { isMobile, QualityLevels, ViewerVersion } from '../utils/GlobalConstants';
 import { globalEv } from '../events/GlobalEV';
@@ -426,6 +427,7 @@ export function setupCommonUtils(events: Events) {
         formData.append('fmt', fmt);
         formData.append('ver', ViewerVersion);
         formData.append('tk', sessionStorage.getItem('tk-gstext') || '');
+        formData.append('gpu', fire(GetGpuInfo) || '');
 
         return new Promise(resolve => {
             fetch(url, { method: 'POST', body: formData })
