@@ -5,7 +5,6 @@ precision highp float;
 
 uniform float lightFactor;
 uniform float minAlpha, maxDistSq;
-uniform bool useSimilarExp, isMotion;
 varying vec4 vColor;
 varying vec4 vPosition;
 

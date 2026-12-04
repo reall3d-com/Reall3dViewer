@@ -82,7 +82,6 @@ import {
     WorkerUpdateParams,
     GetSplatMesh,
     IsSplatMeshCreated,
-    SplatUpdateUseSimilarExp,
     SplatUpdateActiveFlagValue,
     SplatUpdateShPalettesTexture,
     SplatUpdateShPalettesReady,
@@ -141,7 +140,6 @@ import {
     VarTopY,
     VarTransitionEffect,
     VarUseLod,
-    VarUseSimilarExp,
     VarUsingIndex,
     VarViewport,
     VarWaterMarkColor,
@@ -600,12 +598,6 @@ export function setupSplatMesh(events: Events) {
             material.uniformsNeedUpdate = true;
             fire(NotifyViewerNeedUpdate);
         });
-        on(SplatUpdateUseSimilarExp, (useSimilarExp: boolean = false) => {
-            if (material.uniforms[VarUseSimilarExp].value === useSimilarExp) return;
-            material.uniforms[VarUseSimilarExp].value = useSimilarExp;
-            material.uniformsNeedUpdate = true;
-            fire(NotifyViewerNeedUpdate);
-        });
         on(SplatUpdateMaxDistSq, (value = 4) => {
             if (material.uniforms[VarMaxDistSq].value === value) return;
             material.uniforms[VarMaxDistSq].value = value;
@@ -728,7 +720,6 @@ export function setupSplatMesh(events: Events) {
             const maxPix = meta.maxPixelDiameter || maxPixs[tgtLevel - 1];
             fire(SplatUpdateMinMaxPixelDiameter, minPix, maxPix);
             fire(SplatUpdateMinAlpha, meta.minAlpha || minAlphas[tgtLevel - 1]);
-            fire(SplatUpdateUseSimilarExp, tgtLevel < QualityLevels.L4);
         } else {
             const minPixs = [2, 2, 2, 1, 1, 1, 1, 1, 1];
             const maxPixs = [128, 256, 256, 512, 512, 1024, 1024, 1024, 1024];
@@ -737,7 +728,6 @@ export function setupSplatMesh(events: Events) {
             const maxPix = meta.maxPixelDiameter || maxPixs[tgtLevel - 1];
             fire(SplatUpdateMinMaxPixelDiameter, minPix, maxPix);
             fire(SplatUpdateMinAlpha, meta.minAlpha || minAlphas[tgtLevel - 1]);
-            fire(SplatUpdateUseSimilarExp, tgtLevel < QualityLevels.L2);
         }
         fire(WorkerUpdateParams);
     });
@@ -876,7 +866,6 @@ export function setupSplatMesh(events: Events) {
             [VarMinAlpha]: { type: 'float', value: 2 / 255 },
             [VarWaterMarkColor]: { type: 'v4', value: new Vector4(1, 1, 0, 0.5) },
             [VarShowWaterMark]: { type: 'bool', value: false },
-            [VarUseSimilarExp]: { type: 'bool', value: true },
             [VarMaxDistSq]: { type: 'float', value: 4.0 },
             [VarFlagValue]: { type: 'uint', value: 1 },
             [VarActiveFlagValue]: { type: 'uint', value: 0 },

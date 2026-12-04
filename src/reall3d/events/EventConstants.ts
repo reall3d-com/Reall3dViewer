@@ -582,8 +582,6 @@ export const SplatUpdateTopY = i++;
 export const SplatUpdateTransitionEffect = i++;
 /** 大场景是否使用LOD */
 export const SplatUpdateUseLod = i++;
-/** 更新是否使用近似计算替代exp的标记 */
-export const SplatUpdateUseSimilarExp = i++;
 /** Splat更新使用中索引 */
 export const SplatUpdateUsingIndex = i++;
 /** Splat更新视口 */
