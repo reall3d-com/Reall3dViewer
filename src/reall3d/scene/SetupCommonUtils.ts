@@ -109,7 +109,7 @@ export function setupCommonUtils(events: Events) {
     });
 
     on(ComputeTextureWidthHeightDepth, (splatCount: number, maxFileSplatCount: number, lodTargetsFileCount: number) => {
-        const MAX_1G = 1280_000_000; // 1024 * 1024 * 1024;
+        const MAX_1G = 1300_000_000; // 1024 * 1024 * 1024 = 1073741824;
         const meta: MetaData = fire(GetMeta);
         const cachedepth = (isMobile ? meta.mobileLodCacheFileCount : meta.pcLodCacheFileCount) || DefaultLodCacheFileCount;
         const texwidth = 1024;
@@ -124,7 +124,7 @@ export function setupCommonUtils(events: Events) {
             texheight = texheightary * texdepth;
         }
 
-        const fullCache = texdepth >= lodTargetsFileCount;
+        const fullCache = texwidth * texheight * 16 <= MAX_1G || texdepth >= lodTargetsFileCount;
         if (fullCache) {
             // 紧凑排列
             texheightary = 1024;
