@@ -229,9 +229,9 @@ export function setupWorkerLod(events: Events) {
     }
 
     function onWkA10Recycle(fileKey: string, offset: number, downloadCount: number, xyz: Float32Array) {
-        // const dataTexture: DataArrayTexture = fire(GetDataArrayTexture);
-        // const downloadData = new Uint8Array(dataTexture.image.data.buffer).slice(offset * 32, (offset + downloadCount) * 32);
-        // recycleMap.set(fileKey, { fileKey, downloadCount, xyz, downloadData, lastTime: Date.now() });
+        const dataTexture: DataArrayTexture = fire(GetDataArrayTexture);
+        const downloadData = new Uint8Array(dataTexture.image.data.buffer).slice(offset * 32, (offset + downloadCount) * 32);
+        recycleMap.set(fileKey, { fileKey, downloadCount, xyz, downloadData, lastTime: Date.now() });
     }
 
     async function processDownload() {

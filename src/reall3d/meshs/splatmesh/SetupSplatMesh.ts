@@ -19,7 +19,6 @@ import {
     UnsignedIntType,
     Vector2,
     Vector4,
-    WebGLRenderer,
 } from 'three';
 import { Events } from '../../events/Events';
 import {
@@ -91,6 +90,7 @@ import {
     GetSplatShaderDefines,
     SplatUpdateUseLod,
     GetMeta,
+    NotifyWkA09SortPart,
     GetDataArrayTexture,
     SplatUploadTextureGpuCache,
     GetLodDataInfo,
@@ -104,11 +104,8 @@ import {
     NotifyWkA09SglTextureReady,
     SplatUpdateMaxDistSq,
     IsMotionDegrade,
-    GetRenderer,
-    UploadTextureLayer0,
-    UploadTextureLayer1,
-    UploadTextureFullGpuCache,
     GetGpuInfo,
+    GetRenderer,
 } from '../../events/EventConstants';
 import { SplatMeshOptions, TransitionEffects } from './SplatMeshOptions';
 import {
@@ -317,141 +314,39 @@ export function setupSplatMesh(events: Events) {
         let dataTexture1: DataArrayTexture = null;
         const isLodFileCache = isBigScene && !meta.useGpuCache;
         const [texwidth1, texheight1, texheightary1, texdepth1] = isLodFileCache ? [texwidth, texheight, texheightary, texdepth] : [16, 1, 1, 1];
-        const layerDataArray0 = new Uint32Array(texwidth * texheightary * 4); // 每个像素 = 4 个 uint32（R、G、B、A）
-        const layerDataArray1 = new Uint32Array(texwidth1 * texheightary1 * 4);
 
-        on(UploadTextureLayer0, (layerIndex: number, ui32s: Uint32Array, fullData = true) => {
-            // console.time('UploadTextureLayer0');
-            if (fullData) {
-                const sliceStart = layerIndex * layerDataArray0.length;
-                const sliceEnd = Math.min(ui32s.length, sliceStart + layerDataArray0.length);
-                layerDataArray0.set(ui32s.slice(sliceStart, sliceEnd));
-            } else {
-                layerDataArray0.set(ui32s);
-            }
-            const renderer: WebGLRenderer = fire(GetRenderer);
-            const gl = renderer.getContext() as WebGL2RenderingContext;
-            const properties = renderer.properties.get(dataTexture0) as any;
-            const webglTexture = properties.__webglTexture as WebGLTexture;
-            gl.bindTexture(gl.TEXTURE_2D_ARRAY, webglTexture);
-            gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layerIndex, texwidth, texheightary, 1, gl.RGBA_INTEGER, gl.UNSIGNED_INT, layerDataArray0);
-            gl.finish();
-            renderer.resetState();
-            // console.timeEnd('UploadTextureLayer0');
-        });
-        on(UploadTextureLayer1, (layerIndex: number, ui32s: Uint32Array, fullData = true) => {
-            // console.time('UploadTextureLayer1');
-            if (fullData) {
-                const sliceStart = layerIndex * layerDataArray1.length;
-                const sliceEnd = Math.min(ui32s.length, sliceStart + layerDataArray1.length);
-                layerDataArray1.set(ui32s.slice(sliceStart, sliceEnd));
-            } else {
-                layerDataArray1.set(ui32s);
-            }
-            const renderer: WebGLRenderer = fire(GetRenderer);
-            const gl = renderer.getContext() as WebGL2RenderingContext;
-            const properties = renderer.properties.get(dataTexture1) as any;
-            const webglTexture = properties.__webglTexture as WebGLTexture;
-            gl.bindTexture(gl.TEXTURE_2D_ARRAY, webglTexture);
-            gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layerIndex, texwidth, texheightary, 1, gl.RGBA_INTEGER, gl.UNSIGNED_INT, layerDataArray1);
-            gl.finish();
-            renderer.resetState();
-            // console.timeEnd('UploadTextureLayer1');
-        });
-
-        const maxLayerDataCnt = (texwidth * texheightary) / 2;
-        let lastLayerIndex = 0;
-        let lastLayerDataAry = new Uint32Array(texwidth * texheightary * 4);
-        let lastLayerDataCnt = 0;
-
-        on(UploadTextureFullGpuCache, (ui32s: Uint32Array, dataCnt: number) => {
-            let todoCnt = dataCnt;
-            let okCnt = 0;
-
-            while (todoCnt > 0) {
-                const emptyCnt = maxLayerDataCnt - lastLayerDataCnt;
-                if (emptyCnt > todoCnt) {
-                    lastLayerDataAry.set(ui32s.slice(okCnt * 8, (okCnt + todoCnt) * 8), lastLayerDataCnt * 8);
-                    fire(UploadTextureLayer0, lastLayerIndex, lastLayerDataAry, false);
-                    lastLayerDataCnt += todoCnt;
-                    todoCnt = 0;
-                } else if (emptyCnt == todoCnt) {
-                    lastLayerDataAry.set(ui32s.slice(okCnt * 8, (okCnt + todoCnt) * 8), lastLayerDataCnt * 8);
-                    fire(UploadTextureLayer0, lastLayerIndex, lastLayerDataAry, false);
-                    lastLayerIndex++;
-                    lastLayerDataCnt = 0;
-                    todoCnt = 0;
-                } else {
-                    lastLayerDataAry.set(ui32s.slice(okCnt * 8, (okCnt + emptyCnt) * 8), lastLayerDataCnt * 8);
-                    fire(UploadTextureLayer0, lastLayerIndex, lastLayerDataAry, false);
-                    lastLayerIndex++;
-                    lastLayerDataCnt = 0;
-                    todoCnt -= emptyCnt;
-                    okCnt += emptyCnt;
-                }
-            }
-        });
-
-        // on(GetDataArrayTexture, () => {
-        //     if (dataTexture0) return dataTexture0;
-        //     const dataArray0 = new Uint32Array(texwidth * texheightary * texdepth * 4);
-        //     dataTexture0 = new DataArrayTexture(dataArray0, texwidth, texheightary, texdepth);
-        //     dataTexture0.format = RGBAIntegerFormat;
-        //     dataTexture0.type = UnsignedIntType;
-        //     // ------ 显式写避免版本差异，虽然可能就是默认值 ------
-        //     dataTexture0.generateMipmaps = false;
-        //     dataTexture0.minFilter = NearestFilter;
-        //     dataTexture0.magFilter = NearestFilter;
-        //     dataTexture0.flipY = false;
-        //     // -------------------------------------------------
-        //     dataTexture0.needsUpdate = true;
-        //     material.uniforms[VarSplatTexture0].value = dataTexture0;
-        //     return dataTexture0;
-        // });
         on(GetDataArrayTexture, () => {
-            const dataArrayTexture = new DataArrayTexture(null, texwidth, texheightary, texdepth);
-            dataArrayTexture.format = RGBAIntegerFormat;
-            dataArrayTexture.type = UnsignedIntType;
-            dataArrayTexture.internalFormat = 'RGBA32UI';
-            dataArrayTexture.generateMipmaps = false;
-            dataArrayTexture.minFilter = NearestFilter;
-            dataArrayTexture.magFilter = NearestFilter;
-            dataArrayTexture.flipY = false;
-            dataArrayTexture.source.dataReady = false;
-            dataArrayTexture.needsUpdate = true;
-            material.uniforms[VarSplatTexture0].value = dataArrayTexture;
-            fire(GetRenderer).initTexture(dataArrayTexture);
-            return dataArrayTexture;
+            if (dataTexture0) return dataTexture0;
+            const dataArray0 = new Uint32Array(texwidth * texheightary * texdepth * 4);
+            dataTexture0 = new DataArrayTexture(dataArray0, texwidth, texheightary, texdepth);
+            dataTexture0.format = RGBAIntegerFormat;
+            dataTexture0.type = UnsignedIntType;
+            // ------ 显式写避免版本差异，虽然可能就是默认值 ------
+            dataTexture0.generateMipmaps = false;
+            dataTexture0.minFilter = NearestFilter;
+            dataTexture0.magFilter = NearestFilter;
+            dataTexture0.flipY = false;
+            // -------------------------------------------------
+            dataTexture0.needsUpdate = true;
+            material.uniforms[VarSplatTexture0].value = dataTexture0;
+            return dataTexture0;
         });
         isBigScene && meta.useGpuCache && (splatCacheManager = new SplatGpuCache(events, texwidth, texheightary, texdepth, dataCount, fullCache));
         dataTexture0 = fire(GetDataArrayTexture);
 
-        // const dataArray1 = new Uint32Array(texwidth1 * texheight1 * 4);
-        // dataTexture1 = new DataArrayTexture(dataArray1, texwidth1, texheightary1, texdepth1);
-        // dataTexture1.format = RGBAIntegerFormat;
-        // dataTexture1.type = UnsignedIntType;
-        // dataTexture1.internalFormat = 'RGBA32UI';
-        // // ------ 显式写避免版本差异，虽然可能就是默认值 ------
-        // dataTexture1.generateMipmaps = false;
-        // dataTexture1.minFilter = NearestFilter;
-        // dataTexture1.magFilter = NearestFilter;
-        // dataTexture1.flipY = false;
-        // // -------------------------------------------------
-        // dataTexture1.needsUpdate = true;
-        // material.uniforms[VarSplatTexture1].value = dataTexture1;
-
-        dataTexture1 = new DataArrayTexture(null, texwidth, texheightary, texdepth);
+        const dataArray1 = new Uint32Array(texwidth1 * texheight1 * 4);
+        dataTexture1 = new DataArrayTexture(dataArray1, texwidth1, texheightary1, texdepth1);
         dataTexture1.format = RGBAIntegerFormat;
         dataTexture1.type = UnsignedIntType;
         dataTexture1.internalFormat = 'RGBA32UI';
+        // ------ 显式写避免版本差异，虽然可能就是默认值 ------
         dataTexture1.generateMipmaps = false;
         dataTexture1.minFilter = NearestFilter;
         dataTexture1.magFilter = NearestFilter;
         dataTexture1.flipY = false;
-        dataTexture1.source.dataReady = false;
+        // -------------------------------------------------
         dataTexture1.needsUpdate = true;
         material.uniforms[VarSplatTexture1].value = dataTexture1;
-        fire(GetRenderer).initTexture(dataTexture1);
 
         const shTexheight12 = await fire(GetShTexheight, 1, texwidth);
         const dataArraySh12 = new Uint32Array(4);
@@ -474,42 +369,23 @@ export function setupSplatMesh(events: Events) {
 
         let isLastEmpty: boolean = false;
         let lastLayer = 0;
-        // on(SplatUpdateSglTexture, async (texture: SplatTexdata) => {
-        //     if (isLastEmpty && !texture.renderSplatCount) return; // 小场景，不要重复提交空数据
-        //     isLastEmpty = !texture.renderSplatCount;
-
-        //     const dataArray = texture.texdata;
-        //     const dataTexture = dataTexture0;
-        //     dataTexture.image.data.set(dataArray);
-
-        //     const maxLayer = Math.min(Math.ceil((texture.visibleSplatCount * 32) / (texwidth * texheightary * 16)), texdepth);
-        //     for (let i = lastLayer; i < maxLayer; i++) {
-        //         // await sleep(Math.min(i, 20));
-        //         await sleep(10);
-        //         await new Promise<void>(resolve => {
-        //             dataTexture.addLayerUpdate(i);
-        //             dataTexture.onUpdate = () => resolve();
-        //             dataTexture.needsUpdate = true;
-        //         });
-        //         lastLayer = i;
-        //     }
-
-        //     texture.textureReady = true;
-        //     texture.textureReadyTime = Date.now();
-        //     fire(NotifyWkA09SglTextureReady, texture);
-        //     fire(OnTextureReadySplatCount, texture.renderSplatCount); // 用于判断小场景是否可以开始光圈过渡
-        //     fire(NotifyViewerNeedUpdate);
-        // });
-
         on(SplatUpdateSglTexture, async (texture: SplatTexdata) => {
             if (isLastEmpty && !texture.renderSplatCount) return; // 小场景，不要重复提交空数据
             isLastEmpty = !texture.renderSplatCount;
 
             const dataArray = texture.texdata;
+            const dataTexture = dataTexture0;
+            dataTexture.image.data.set(dataArray);
+
             const maxLayer = Math.min(Math.ceil((texture.visibleSplatCount * 32) / (texwidth * texheightary * 16)), texdepth);
             for (let i = lastLayer; i < maxLayer; i++) {
+                // await sleep(Math.min(i, 20));
                 await sleep(10);
-                fire(UploadTextureLayer0, i, dataArray);
+                await new Promise<void>(resolve => {
+                    dataTexture.addLayerUpdate(i);
+                    dataTexture.onUpdate = () => resolve();
+                    dataTexture.needsUpdate = true;
+                });
                 lastLayer = i;
             }
 
@@ -523,14 +399,17 @@ export function setupSplatMesh(events: Events) {
         on(SplatUpdateDblTexture, async (texture: SplatTexdata) => {
             const dataArray = texture.texdata;
             texture.texdata = null;
+            const dataTexture = texture.index ? dataTexture1 : dataTexture0;
+            dataTexture.image.data.set(dataArray);
+
             const maxLayer = Math.ceil((texture.renderSplatCount * 32) / (texwidth * texheightary * 16));
             for (let i = 0; i < maxLayer; i++) {
-                await sleep(10);
-                if (texture.index) {
-                    fire(UploadTextureLayer1, i, dataArray);
-                } else {
-                    fire(UploadTextureLayer0, i, dataArray);
-                }
+                await sleep(1);
+                await new Promise<void>(resolve => {
+                    dataTexture.addLayerUpdate(i);
+                    dataTexture.onUpdate = () => resolve();
+                    dataTexture.needsUpdate = true;
+                });
             }
 
             fire(NotifyWkA09DblTextureReady, texture);

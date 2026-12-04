@@ -630,15 +630,9 @@ export const UpdateSortType = i++;
 export const UpdateVirtualGroundPosition = i++;
 /** 上传纹理 */
 export const UploadSplatTexture = i++;
-/** 更新纹理 */
-export const UploadTextureFullGpuCache = i++;
-
-/** 更新纹理 */
-export const UploadTextureLayer0 = i++;
-/** 更新纹理 */
-export const UploadTextureLayer1 = i++;
 /** 转字符串 */
 export const Vector3ToString = i++;
+
 /** 渲染器检查是否需要刷新 */
 export const ViewerCheckNeedUpdate = i++;
 /** 渲染器销毁 */
