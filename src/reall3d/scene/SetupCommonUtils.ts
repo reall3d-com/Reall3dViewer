@@ -109,14 +109,22 @@ export function setupCommonUtils(events: Events) {
     });
 
     on(ComputeTextureWidthHeightDepth, (splatCount: number, maxFileSplatCount: number, lodTargetsFileCount: number) => {
+        const MAX_1G = 1280_000_000; // 1024 * 1024 * 1024;
         const meta: MetaData = fire(GetMeta);
         const cachedepth = (isMobile ? meta.mobileLodCacheFileCount : meta.pcLodCacheFileCount) || DefaultLodCacheFileCount;
         const texwidth = 1024;
         let texheightary = Math.ceil((maxFileSplatCount * 2) / texwidth); // 单个文件通常不超100万点
         let texdepth = Math.min(lodTargetsFileCount, cachedepth);
         let texheight = texheightary * texdepth;
-        const fullCache = texdepth >= lodTargetsFileCount;
 
+        // 自动控制最大1G
+        if (texwidth * texheight * 16 > MAX_1G) {
+            const perLayerBytes = texwidth * texheightary * 16;
+            texdepth = Math.floor(MAX_1G / perLayerBytes);
+            texheight = texheightary * texdepth;
+        }
+
+        const fullCache = texdepth >= lodTargetsFileCount;
         if (fullCache) {
             // 紧凑排列
             texheightary = 1024;
