@@ -115,7 +115,7 @@ export function setupCommonUtils(events: Events) {
 
         // 按最大点数估算判断是否能全缓存
         const maxCnt = (1024 * 1024 * 64) / 2; // 最大1G纹理全缓存时的最大点数
-        const dataCnt = maxFileSplatCount * lodTargetsFileCount; // 估算的最大数据点数（已含环境估算）
+        const dataCnt = splatCount + maxFileSplatCount; // 估算的最大数据点数（含环境估算）
         const cachedepth = Math.max(30, (isMobile ? meta.mobileLodCacheFileCount : meta.pcLodCacheFileCount) || lodTargetsFileCount); // 配置的缓存文件数
         let texheightary = 0;
         let texdepth = 0;
@@ -123,12 +123,14 @@ export function setupCommonUtils(events: Events) {
         let fullCache = false;
 
         if (dataCnt <= maxCnt && cachedepth >= lodTargetsFileCount) {
+            console.info(11111);
             // 能全缓存，且未配置缓存文件数或特意配置成足够大的时候，按全缓存处理
             texheightary = 1024;
             texdepth = Math.ceil(((splatCount + maxFileSplatCount) * 2) / (texwidth * texheightary)); // 考虑环境点数增加maxFileSplatCount作为余量
             texheight = texheightary * texdepth;
             fullCache = true;
         } else if (dataCnt <= maxCnt && cachedepth < lodTargetsFileCount) {
+            console.info(22222);
             // 能全缓存，但特意配置减小缓存文件数，按部分缓存处理
             texheightary = Math.ceil((maxFileSplatCount * 2) / texwidth); // 预想环境点数不超maxFileSplatCount
             texdepth = cachedepth;
@@ -137,12 +139,14 @@ export function setupCommonUtils(events: Events) {
 
             // 兜底校验，若部分缓存时实际纹理还更大，则无视配置仍旧按全缓存处理
             if ((texwidth * texheight) / 2 > maxCnt) {
+                console.info(3333333);
                 texheightary = 1024;
                 texdepth = Math.ceil(((splatCount + maxFileSplatCount) * 2) / (texwidth * texheightary));
                 texheight = texheightary * texdepth;
                 fullCache = true;
             }
         } else if (dataCnt > maxCnt) {
+            console.info(444444, dataCnt, maxCnt);
             // 数据无法全缓存，先按最大纹理试算，和配置比较，两者取其小
             texheightary = Math.ceil((maxFileSplatCount * 2) / texwidth); // 预想环境点数不超maxFileSplatCount
             const perLayerBytes = texwidth * texheightary * 16;
