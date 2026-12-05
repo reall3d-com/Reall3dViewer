@@ -139,9 +139,10 @@ export async function genDefaultSceneMeta(lodUrl: string): Promise<MetaData> {
     const name = 'default settings';
     const version = '1.0';
     const autoRotate = false;
+    const debugMode = true;
     const pointcloudMode = false;
     const url = getUrl(lodUrl, location.href);
-    let meta: MetaData = { name, version, autoRotate, pointcloudMode, url };
+    let meta: MetaData = { name, version, autoRotate, debugMode, pointcloudMode, url };
     let lod = {} as SplatTiles;
     try {
         const res = await fetch(lodUrl, { mode: 'cors', credentials: 'omit', cache: 'reload' });
@@ -163,6 +164,7 @@ export async function genDefaultSceneMeta(lodUrl: string): Promise<MetaData> {
         i && distances.push(i * 10);
     }
     meta.autoRotate = false;
+    meta.debugMode = false;
     meta.pointcloudMode = false;
     meta.mobileLodTargets = [...targets];
     meta.mobileLodDistances = [...distances];
