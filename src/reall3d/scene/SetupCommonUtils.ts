@@ -114,7 +114,7 @@ export function setupCommonUtils(events: Events) {
         const texwidth = 1024;
 
         // 按最大点数估算判断是否能全缓存
-        const maxCnt = (1024 * 1024 * 64) / 2; // 最大1G纹理全缓存时的最大点数
+        const maxCnt = (1024 * 1024 * 64) / 2; // 最大1G纹理全缓存时的最大点数 33554432
         const dataCnt = splatCount + maxFileSplatCount; // 估算的最大数据点数（含环境估算）
         const cachedepth = Math.max(30, (isMobile ? meta.mobileLodCacheFileCount : meta.pcLodCacheFileCount) || lodTargetsFileCount); // 配置的缓存文件数
         let texheightary = 0;
