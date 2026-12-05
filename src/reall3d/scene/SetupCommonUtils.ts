@@ -109,28 +109,58 @@ export function setupCommonUtils(events: Events) {
     });
 
     on(ComputeTextureWidthHeightDepth, (splatCount: number, maxFileSplatCount: number, lodTargetsFileCount: number) => {
-        const MAX_1G = 1300_000_000; // 1024 * 1024 * 1024 = 1073741824;
+        const MAX_1G = 1024 * 1024 * 1024; // 1073741824;
         const meta: MetaData = fire(GetMeta);
-        const cachedepth = (isMobile ? meta.mobileLodCacheFileCount : meta.pcLodCacheFileCount) || DefaultLodCacheFileCount;
         const texwidth = 1024;
-        let texheightary = Math.ceil((maxFileSplatCount * 2) / texwidth); // 单个文件通常不超100万点
-        let texdepth = Math.min(lodTargetsFileCount, cachedepth);
-        let texheight = texheightary * texdepth;
 
-        // 自动控制最大1G
-        if (texwidth * texheight * 16 > MAX_1G) {
-            const perLayerBytes = texwidth * texheightary * 16;
-            texdepth = Math.floor(MAX_1G / perLayerBytes);
-            texheight = texheightary * texdepth;
-        }
+        // 按最大点数估算判断是否能全缓存
+        const maxCnt = (1024 * 1024 * 64) / 2; // 最大1G纹理全缓存时的最大点数
+        const dataCnt = maxFileSplatCount * lodTargetsFileCount; // 估算的最大数据点数（已含环境估算）
+        const cachedepth = Math.max(30, (isMobile ? meta.mobileLodCacheFileCount : meta.pcLodCacheFileCount) || lodTargetsFileCount); // 配置的缓存文件数
+        let texheightary = 0;
+        let texdepth = 0;
+        let texheight = 0;
+        let fullCache = false;
 
-        const fullCache = texwidth * texheight * 16 <= MAX_1G || texdepth >= lodTargetsFileCount;
-        if (fullCache) {
-            // 紧凑排列
+        if (dataCnt <= maxCnt && cachedepth >= lodTargetsFileCount) {
+            // 能全缓存，且未配置缓存文件数或特意配置成足够大的时候，按全缓存处理
             texheightary = 1024;
-            texdepth = Math.ceil((splatCount * 2) / (texwidth * texheightary));
+            texdepth = Math.ceil(((splatCount + maxFileSplatCount) * 2) / (texwidth * texheightary)); // 考虑环境点数增加maxFileSplatCount作为余量
             texheight = texheightary * texdepth;
+            fullCache = true;
+        } else if (dataCnt <= maxCnt && cachedepth < lodTargetsFileCount) {
+            // 能全缓存，但特意配置减小缓存文件数，按部分缓存处理
+            texheightary = Math.ceil((maxFileSplatCount * 2) / texwidth); // 预想环境点数不超maxFileSplatCount
+            texdepth = cachedepth;
+            texheight = texheightary * texdepth;
+            fullCache = false;
+
+            // 兜底校验，若部分缓存时实际纹理还更大，则无视配置仍旧按全缓存处理
+            if ((texwidth * texheight) / 2 > maxCnt) {
+                texheightary = 1024;
+                texdepth = Math.ceil(((splatCount + maxFileSplatCount) * 2) / (texwidth * texheightary));
+                texheight = texheightary * texdepth;
+                fullCache = true;
+            }
+        } else if (dataCnt > maxCnt) {
+            // 数据无法全缓存，先按最大纹理试算，和配置比较，两者取其小
+            texheightary = Math.ceil((maxFileSplatCount * 2) / texwidth); // 预想环境点数不超maxFileSplatCount
+            const perLayerBytes = texwidth * texheightary * 16;
+            texdepth = Math.min(Math.ceil(MAX_1G / perLayerBytes), cachedepth); // 默认按1G纹理计算，支持手动调小
+            texheight = texheightary * texdepth;
+            fullCache = false;
         }
+
+        console.log(
+            fullCache ? 'gf' : 'gp',
+            'texture:',
+            ((texwidth * texheightary * 16) / 1024 / 1024).toFixed(1),
+            'M *',
+            texdepth,
+            '=',
+            ((texwidth * texheight * 16) / 1024 / 1024).toFixed(1),
+            'M',
+        );
 
         return { texwidth, texheight, texdepth, texheightary, fullCache };
     });
