@@ -141,17 +141,18 @@ function runSort(sortViewProj: number[], sortCameraDir: number[], sortCameraPos:
         let maxBucketCnt = getBucketCount(maxRenderCount).bucketCnt;
         counters.length < maxBucketCnt ? (counters = new Int32Array(maxBucketCnt)) : counters.fill(0);
         // distances.length < maxRenderCount && (distances = new Int32Array(maxRenderCount));
-        sortType !== SortTypes.Default1 && depths.length < maxRenderCount && (depths = new Float32Array(maxRenderCount));
 
         if (sortType === SortTypes.ZdepthFrontNearest2010) {
             // 【2010】按相机方向（剔除背后和远端数据，仅留近端数据提高渲染性能）
             int32Tmp1.length < maxRenderCount && (int32Tmp1 = new Int32Array(maxRenderCount));
+            depths.length < maxRenderCount && (depths = new Float32Array(maxRenderCount));
             // prettier-ignore
             const arg = { depthIndex, depths, distances, counters, int32Tmp1, xyz, dataCount, watermarkCount, maxDepth, minDepth, dotPos, sortCameraDir, depthNearRate, depthNearValue };
             ({ renderCount, bucketBits } = sortDirWithPruneOnlyNear2010(arg));
         } else if (sortType === SortTypes.ZdepthFront2011) {
             // 【2011】按相机方向（剔除相机背面数据提高渲染性能）
             int32Tmp1.length < maxRenderCount && (int32Tmp1 = new Int32Array(maxRenderCount));
+            depths.length < maxRenderCount && (depths = new Float32Array(maxRenderCount));
             // prettier-ignore
             const arg = { depthIndex, depths, distances, counters, int32Tmp1, xyz, dataCount, watermarkCount, maxDepth, minDepth, dotPos, sortCameraDir, depthNearRate, depthNearValue };
             ({ renderCount, bucketBits } = sortDirWithPrune2011(arg));
