@@ -41,7 +41,7 @@
 - ✅ **Per‑model independent configuration**: via `.meta.json` files
 - ✅ **Adaptive rendering quality**: multiple quality levels, auto‑optimized per device
 - ✅ **Multiple sorting algorithms**: choose optimal strategy for different scenes
-- ✅ **Large‑scene streaming**: preset‑based LOD, smooth loading for 100M+ points
+- ✅ **Large‑scene streaming**: smooth loading for 100M+ points
 
 
 ## 🚀 Benchmarked Performance
@@ -116,7 +116,7 @@ viewer.addModel(`https://reall3d.com/demo-models/yz.spx`);
 ```
 
 ```js
-// preset-lod rendering
+// lod rendering
 const viewer = new Reall3dViewer({ root: '#gsviewer' });
 viewer.addScene(`https://reall3d.com/demo-models/lod-v1/hgd/hgd-lod.scene.json`);
 ```

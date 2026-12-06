@@ -41,7 +41,7 @@
 - ✅ **Per‑model independent configuration**: via `.meta.json` files
 - ✅ **Adaptive rendering quality**: multiple quality levels, auto‑optimized per device
 - ✅ **Multiple sorting algorithms**: choose optimal strategy for different scenes
-- ✅ **Large‑scene streaming**: preset‑based LOD, smooth loading for 100M+ points
+- ✅ **Large‑scene streaming**: smooth loading for 100M+ points
 
 
 ## 🚀 Benchmarked Performance
@@ -64,8 +64,8 @@
 |-----------|--------------------------------|-------------|
 | `maxRenderCountOfMobile` | 2 million | Max rendered points on mobile, adjustable per device |
 | `maxRenderCountOfPc` | 3 million | Max rendered points on PC |
-| `qualityLevel` | auto | Quality level (1–9), affects rendering precision & performance |
-| `sortType` | auto | Sorting algorithm type, choose different strategy per scene |
+| `qualityLevel` | QualityLevels.Default5 (usually) | Quality level (1–9), affects rendering precision & performance |
+| `sortType` | SortTypes.Default1 (z-depth) | Sorting algorithm type, choose different strategy per scene |
 
 
 ## 📦 SPX High‑Compression Format
@@ -116,7 +116,7 @@ viewer.addModel(`https://reall3d.com/demo-models/yz.spx`);
 ```
 
 ```js
-// preset-lod rendering
+// lod rendering
 const viewer = new Reall3dViewer({ root: '#gsviewer' });
 viewer.addScene(`https://reall3d.com/demo-models/lod-v1/hgd/hgd-lod.scene.json`);
 ```
