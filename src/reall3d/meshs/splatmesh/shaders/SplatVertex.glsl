@@ -112,6 +112,7 @@ void main() {
 #endif
     }
 
+    bool calcColor = false;
     bool isNormal = pointMode && currentRadius < currentLightRadius || !pointMode && currentRadius > currentLightRadius;
     vPosition = vec4(position.xy, -1.0, 1.0);
     vec2 eigenVector1 = normalize(vec2(cov2Dv.y, eigenValue1 - cov2Dv.x));
@@ -125,11 +126,7 @@ void main() {
     } else if (isWatermark) {
         vColor = waterMarkColor;
     } else {
-        vColor = vec4(float(cov3d.w & 0xFFu) / 255.0, float((cov3d.w >> 8u) & 0xFFu) / 255.0, float((cov3d.w >> 16u) & 0xFFu) / 255.0, colorA);
-        if (shDegree > 0 && isNormal) {
-            vColor.rgb += splatEvalSH(v3Cen, cen.w & 0xFFFFu);
-        }
-        vColor = FvEffect(cen, vColor, activeFlagValue, performanceNow);
+        calcColor = true; // vColor deferred calculation
     }
 
     float diameter1 = min(sqrt(2.0 * eigenValue1), maxPixelDiameter);
@@ -140,6 +137,14 @@ void main() {
         }
     } else {
         vPosition.w = -1.0;  // 点云模式渲染
+    }
+
+    if (calcColor) {
+        vColor = vec4(float(cov3d.w & 0xFFu) / 255.0, float((cov3d.w >> 8u) & 0xFFu) / 255.0, float((cov3d.w >> 16u) & 0xFFu) / 255.0, colorA);
+        if (shDegree > 0 && isNormal) {
+            vColor.rgb += splatEvalSH(v3Cen, cen.w & 0xFFFFu);
+        }
+        vColor = FvEffect(cen, vColor, activeFlagValue, performanceNow);
     }
 
     vec2 eigenVector2 = vec2(eigenVector1.y, -eigenVector1.x);
